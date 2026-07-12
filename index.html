@@ -30,8 +30,9 @@
         .bounce-tap:active { transform: scale(0.95); transition: transform 0.1s; }
         .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
         .hide { display: none !important; }
+        .input-field { @apply w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-secondary focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:text-white transition-colors; }
+        .btn-primary { @apply w-full py-3 bg-primary text-white font-bold rounded-xl shadow-lg bounce-tap; }
         
-        /* Floating Animation for Baby app feel */
         @keyframes float {
             0% { transform: translateY(0px); }
             50% { transform: translateY(-10px); }
@@ -52,6 +53,9 @@
                 <h1 id="header-title" class="text-2xl font-bold text-primary">First Words</h1>
             </div>
             <div class="flex gap-3">
+                <button id="btn-dashboard" class="hide w-10 h-10 rounded-full bg-blue-100 text-blue-600 font-bold bounce-tap">
+                    <i class="fa-solid fa-users"></i>
+                </button>
                 <button id="btn-lang" class="w-10 h-10 rounded-full bg-accent text-gray-800 font-bold bounce-tap">EN</button>
                 <button id="btn-theme" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 text-xl bounce-tap">
                     <i class="fa-solid fa-moon dark:text-yellow-300 text-gray-600"></i>
@@ -61,27 +65,122 @@
 
         <main class="flex-1 overflow-y-auto p-4 scroll-smooth" id="app-content">
             
-            <div id="view-home" class="space-y-6">
+            <div id="view-login" class="space-y-6 pt-10">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-primary">Log Masuk</h2>
+                    <p class="text-gray-500 dark:text-gray-400">Selamat kembali, ibubapa!</p>
+                </div>
+                <form id="form-login" class="space-y-4">
+                    <input type="email" id="login-email" placeholder="Email" class="input-field" required>
+                    <input type="password" id="login-password" placeholder="Kata Laluan" class="input-field" required>
+                    <div class="text-right">
+                        <button type="button" id="btn-forgot-password" class="text-secondary text-sm font-bold">Lupa Kata Laluan?</button>
+                    </div>
+                    <button type="submit" class="btn-primary">Masuk</button>
+                    <p id="login-error" class="text-red-500 text-sm text-center hidden"></p>
+                </form>
+                <div class="text-center mt-6">
+                    <p class="text-gray-500">Belum ada akaun? <button id="nav-to-register" class="text-primary font-bold">Daftar Sekarang</button></p>
+                </div>
+            </div>
+
+            <div id="view-register" class="hide space-y-6 pt-6">
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-bold text-secondary">Daftar Akaun</h2>
+                    <p class="text-gray-500 dark:text-gray-400">Pendaftaran untuk ibubapa</p>
+                </div>
+                <form id="form-register" class="space-y-4">
+                    <input type="text" id="reg-name" placeholder="Nama Penuh (Cth: Ayah/Ibu)" class="input-field" required>
+                    <input type="email" id="reg-email" placeholder="Email" class="input-field" required>
+                    <input type="password" id="reg-password" placeholder="Kata Laluan (Min 6 aksara)" class="input-field" required>
+                    <input type="password" id="reg-confirm" placeholder="Sahkan Kata Laluan" class="input-field" required>
+                    <button type="submit" class="btn-primary !bg-secondary">Daftar</button>
+                    <p id="reg-error" class="text-red-500 text-sm text-center hidden"></p>
+                </form>
+                <div class="text-center mt-6">
+                    <p class="text-gray-500">Sudah ada akaun? <button id="nav-to-login" class="text-secondary font-bold">Log Masuk</button></p>
+                </div>
+            </div>
+
+            <div id="view-parent-dashboard" class="hide space-y-6">
+                <div class="flex justify-between items-center bg-gradient-to-r from-blue-500 to-indigo-600 rounded-3xl p-5 text-white card-shadow">
+                    <div>
+                        <p class="text-sm opacity-90">Papan Pemuka Ibubapa</p>
+                        <h2 class="text-2xl font-bold" id="parent-name-display">Memuatkan...</h2>
+                    </div>
+                    <button id="btn-logout" class="bg-white/20 p-3 rounded-full hover:bg-white/30 transition-colors">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold mb-4 dark:text-white">Senarai Anak</h3>
+                    <div class="grid grid-cols-2 gap-4" id="children-grid">
+                        </div>
+                </div>
+
+                <button id="btn-nav-add-child" class="w-full py-4 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-2xl text-gray-500 dark:text-gray-400 font-bold hover:bg-gray-50 dark:hover:bg-gray-800 bounce-tap flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-plus text-xl"></i> Tambah Profil Anak
+                </button>
+            </div>
+
+            <div id="view-add-child" class="hide space-y-6">
+                <h2 class="text-2xl font-bold text-center dark:text-white">Tambah Profil Anak</h2>
+                <form id="form-add-child" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">Nama Panggilan</label>
+                        <input type="text" id="child-name" class="input-field" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">Tarikh Lahir</label>
+                        <input type="date" id="child-dob" class="input-field" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">Jantina</label>
+                        <select id="child-gender" class="input-field">
+                            <option value="lelaki">Lelaki</option>
+                            <option value="perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">Pilih Avatar</label>
+                        <div class="flex gap-4 justify-center" id="avatar-selection">
+                            <div class="avatar-opt text-5xl cursor-pointer p-2 rounded-xl bg-blue-100 border-2 border-blue-400" data-avatar="👦">👦</div>
+                            <div class="avatar-opt text-5xl cursor-pointer p-2 rounded-xl opacity-50 grayscale" data-avatar="👧">👧</div>
+                            <div class="avatar-opt text-5xl cursor-pointer p-2 rounded-xl opacity-50 grayscale" data-avatar="👶">👶</div>
+                        </div>
+                    </div>
+                    <div class="pt-4 flex gap-3">
+                        <button type="button" id="btn-cancel-add" class="flex-1 py-3 bg-gray-200 dark:bg-gray-700 font-bold rounded-xl text-gray-700 dark:text-white">Batal</button>
+                        <button type="submit" class="flex-1 btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="view-home" class="hide space-y-6">
                 <div class="bg-gradient-to-r from-secondary to-blue-400 rounded-3xl p-5 text-white card-shadow relative overflow-hidden">
-                    <div class="relative z-10">
-                        <h2 class="text-lg opacity-90" id="greeting-text">Welcome back,</h2>
-                        <h3 class="text-2xl font-bold mb-2">Syed Fauzi & Keluarga</h3>
-                        <div class="flex justify-between items-center mt-4 bg-white/20 rounded-xl p-3 backdrop-blur-sm">
-                            <div class="text-center">
-                                <p class="text-xs">Words Learned</p>
-                                <p class="text-xl font-bold" id="stat-words">0</p>
-                            </div>
-                            <div class="text-center">
-                                <p class="text-xs">Daily Streak</p>
-                                <p class="text-xl font-bold">3 🔥</p>
-                            </div>
+                    <div class="relative z-10 flex items-center gap-4">
+                        <div id="active-child-avatar" class="text-5xl bg-white/30 rounded-full p-2 w-16 h-16 flex items-center justify-center">👦</div>
+                        <div>
+                            <h2 class="text-sm opacity-90" id="greeting-text">Selamat belajar,</h2>
+                            <h3 class="text-2xl font-bold mb-1" id="active-child-name">Nama Anak</h3>
+                        </div>
+                    </div>
+                    <div class="relative z-10 flex justify-between items-center mt-4 bg-white/20 rounded-xl p-3 backdrop-blur-sm">
+                        <div class="text-center">
+                            <p class="text-xs">Perkataan Dipelajari</p>
+                            <p class="text-xl font-bold" id="stat-words">0</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-xs">Streak Harian</p>
+                            <p class="text-xl font-bold">0 🔥</p>
                         </div>
                     </div>
                     <i class="fa-solid fa-star absolute -bottom-4 -right-4 text-7xl text-white opacity-20"></i>
                 </div>
 
                 <div>
-                    <h3 class="text-xl font-bold mb-4 dark:text-white" id="title-categories">Categories</h3>
+                    <h3 class="text-xl font-bold mb-4 dark:text-white" id="title-categories">Kategori</h3>
                     <div class="grid grid-cols-2 gap-4" id="category-grid">
                         </div>
                 </div>
@@ -125,9 +224,9 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getDatabase, ref, get, set, child } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+        import { getDatabase, ref, get, set, child, push, onValue, update } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
-        // Firebase Configuration (From User Prompt)
         const firebaseConfig = {
             apiKey: "AIzaSyCwFIfvEWDNnxgrLQqMThawRco3npT69UI",
             authDomain: "first-words-for-baby-app.firebaseapp.com",
@@ -139,112 +238,241 @@
             measurementId: "G-VK589THW1E"
         };
 
-        // Initialize Firebase
         const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
         const db = getDatabase(app);
 
-        // --- MOCK DATA (Fallback for prototype if DB is empty) ---
-        const defaultData = {
-            categories: [
-                { id: 'animals', title: { en: 'Animals', ms: 'Haiwan' }, icon: '🦁', color: 'bg-orange-100 dark:bg-orange-900', textColor: 'text-orange-500' },
-                { id: 'fruits', title: { en: 'Fruits', ms: 'Buah-buahan' }, icon: '🍎', color: 'bg-red-100 dark:bg-red-900', textColor: 'text-red-500' },
-                { id: 'vehicles', title: { en: 'Vehicles', ms: 'Kenderaan' }, icon: '🚗', color: 'bg-blue-100 dark:bg-blue-900', textColor: 'text-blue-500' },
-                { id: 'family', title: { en: 'Family', ms: 'Keluarga' }, icon: '👨‍👩‍👧‍👦', color: 'bg-purple-100 dark:bg-purple-900', textColor: 'text-purple-500' }
-            ],
-            words: {
-                animals: [
-                    { id: 'a1', en: 'Cat', ms: 'Kucing', img: '🐱' },
-                    { id: 'a2', en: 'Dog', ms: 'Anjing', img: '🐶' },
-                    { id: 'a3', en: 'Elephant', ms: 'Gajah', img: '🐘' },
-                    { id: 'a4', en: 'Monkey', ms: 'Monyet', img: '🐒' }
-                ],
-                fruits: [
-                    { id: 'f1', en: 'Apple', ms: 'Epal', img: '🍎' },
-                    { id: 'f2', en: 'Banana', ms: 'Pisang', img: '🍌' },
-                    { id: 'f3', en: 'Orange', ms: 'Oren', img: '🍊' }
-                ],
-                vehicles: [
-                    { id: 'v1', en: 'Car', ms: 'Kereta', img: '🚗' },
-                    { id: 'v2', en: 'Bus', ms: 'Bas', img: '🚌' },
-                    { id: 'v3', en: 'Motorcycle', ms: 'Motosikal', img: '🏍️' }
-                ],
-                family: [
-                    { id: 'fm1', en: 'Father', ms: 'Ayah', img: '👨' },
-                    { id: 'fm2', en: 'Mother', ms: 'Ibu', img: '👩' },
-                    { id: 'fm3', en: 'Baby', ms: 'Bayi', img: '👶' }
-                ]
-            }
-        };
-
         // --- APP STATE ---
-        let appData = defaultData;
-        let currentLang = 'en'; // 'en' or 'ms'
-        let currentView = 'home';
+        let appData = {};
+        let currentLang = 'en'; 
+        let currentView = '';
         let activeCategory = '';
         let activeWordIndex = 0;
-        let wordsLearned = 0;
+        
+        // Parent & Child State
+        let currentUser = null;
+        let currentChild = null;
+        let selectedAvatar = '👦';
 
         // --- DOM ELEMENTS ---
         const views = {
+            login: document.getElementById('view-login'),
+            register: document.getElementById('view-register'),
+            parentDashboard: document.getElementById('view-parent-dashboard'),
+            addChild: document.getElementById('view-add-child'),
             home: document.getElementById('view-home'),
             category: document.getElementById('view-category'),
             learning: document.getElementById('view-learning')
         };
         const btnBack = document.getElementById('btn-back');
+        const btnDashboard = document.getElementById('btn-dashboard');
         const headerTitle = document.getElementById('header-title');
-        
+
         // --- INITIALIZATION ---
         async function initApp() {
-            // Check Firebase for data. If missing, upload defaultData structure to set up the DB
+            // Check core app data
             try {
-                const dbRef = ref(db);
-                const snapshot = await get(child(dbRef, 'appData'));
+                const snapshot = await get(ref(db, 'appData'));
                 if (snapshot.exists()) {
                     appData = snapshot.val();
-                } else {
-                    // Seed initial data to Firebase
-                    await set(ref(db, 'appData'), defaultData);
                 }
             } catch (error) {
-                console.log("Firebase connection issue, using local mock data.", error);
+                console.log("Error loading core data", error);
             }
             
             setupEventListeners();
-            renderHome();
+
+            // Listen for Auth State Changes
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    currentUser = user;
+                    document.getElementById('parent-name-display').textContent = user.displayName || "Ibubapa";
+                    loadChildren(user.uid);
+                    if(!currentChild) switchView('parentDashboard');
+                } else {
+                    currentUser = null;
+                    currentChild = null;
+                    switchView('login');
+                }
+            });
         }
 
-        // --- UI RENDERING ---
+        // --- UI RENDERING & ROUTING ---
         function switchView(viewName) {
             Object.values(views).forEach(v => v.classList.add('hide'));
             views[viewName].classList.remove('hide');
             currentView = viewName;
 
-            if (viewName === 'home') {
-                btnBack.classList.add('hide');
+            // Handle Header Buttons based on view
+            btnBack.classList.add('hide');
+            btnDashboard.classList.add('hide');
+            
+            if (['login', 'register'].includes(viewName)) {
+                headerTitle.textContent = 'First Words';
+            } else if (viewName === 'parentDashboard') {
+                headerTitle.textContent = 'Profil Keluarga';
+            } else if (viewName === 'addChild') {
+                btnBack.classList.remove('hide');
+                headerTitle.textContent = 'Tambah Anak';
+            } else if (viewName === 'home') {
+                btnDashboard.classList.remove('hide');
                 headerTitle.textContent = currentLang === 'en' ? 'First Words' : 'Perkataan Pertama';
             } else {
                 btnBack.classList.remove('hide');
             }
         }
 
-        function renderHome() {
+        // --- AUTHENTICATION LOGIC ---
+        document.getElementById('form-register').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const pass = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('reg-confirm').value;
+            const errorEl = document.getElementById('reg-error');
+
+            if (pass !== confirm) {
+                errorEl.textContent = "Kata laluan tidak sepadan.";
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
+                await updateProfile(userCredential.user, { displayName: name });
+                // Dashboard will automatically load via onAuthStateChanged
+            } catch (error) {
+                errorEl.textContent = error.message;
+                errorEl.classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('form-login').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-password').value;
+            const errorEl = document.getElementById('login-error');
+
+            try {
+                await signInWithEmailAndPassword(auth, email, pass);
+            } catch (error) {
+                errorEl.textContent = "Email atau kata laluan salah.";
+                errorEl.classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('btn-logout').onclick = () => signOut(auth);
+
+        document.getElementById('btn-forgot-password').onclick = async () => {
+            const email = document.getElementById('login-email').value;
+            if(!email) {
+                alert("Sila masukkan email anda di ruangan login untuk reset kata laluan.");
+                return;
+            }
+            try {
+                await sendPasswordResetEmail(auth, email);
+                alert("Email reset kata laluan telah dihantar.");
+            } catch(e) {
+                alert("Gagal menghantar email reset.");
+            }
+        };
+
+        // --- PARENT & CHILD DATA LOGIC ---
+        function loadChildren(uid) {
+            const childrenRef = ref(db, `children/${uid}`);
+            onValue(childrenRef, (snapshot) => {
+                const grid = document.getElementById('children-grid');
+                grid.innerHTML = '';
+                
+                if (snapshot.exists()) {
+                    const children = snapshot.val();
+                    Object.keys(children).forEach(childId => {
+                        const childData = children[childId];
+                        const card = document.createElement('div');
+                        card.className = "bg-white dark:bg-gray-800 rounded-2xl p-4 flex flex-col items-center justify-center card-shadow bounce-tap cursor-pointer border-2 border-transparent hover:border-secondary transition-all";
+                        card.innerHTML = `
+                            <div class="text-5xl mb-2">${childData.avatar}</div>
+                            <div class="font-bold text-gray-700 dark:text-gray-200">${childData.name}</div>
+                        `;
+                        card.onclick = () => selectChild(childId, childData);
+                        grid.appendChild(card);
+                    });
+                }
+            });
+        }
+
+        document.getElementById('form-add-child').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if(!currentUser) return;
+
+            const newChild = {
+                name: document.getElementById('child-name').value,
+                dob: document.getElementById('child-dob').value,
+                gender: document.getElementById('child-gender').value,
+                avatar: selectedAvatar,
+                createdAt: Date.now()
+            };
+
+            const childListRef = ref(db, `children/${currentUser.uid}`);
+            const newChildRef = push(childListRef);
+            await set(newChildRef, newChild);
+            
+            document.getElementById('form-add-child').reset();
+            switchView('parentDashboard');
+        });
+
+        async function selectChild(childId, childData) {
+            currentChild = { id: childId, ...childData };
+            
+            // Set UI with child data
+            document.getElementById('active-child-name').textContent = childData.name;
+            document.getElementById('active-child-avatar').textContent = childData.avatar;
+            
+            // Load child's progress
+            const progressRef = ref(db, `progress/${currentUser.uid}/${childId}/wordsLearned`);
+            const snapshot = await get(progressRef);
+            let learned = snapshot.exists() ? snapshot.val() : 0;
+            document.getElementById('stat-words').textContent = learned;
+
+            renderHomeCategories();
+        }
+
+        async function updateChildProgress() {
+            if(!currentUser || !currentChild) return;
+            
+            // Get current progress stat UI and increment
+            const statEl = document.getElementById('stat-words');
+            let currentStat = parseInt(statEl.textContent) + 1;
+            statEl.textContent = currentStat;
+
+            // Save to Firebase Database
+            const updates = {};
+            updates[`progress/${currentUser.uid}/${currentChild.id}/wordsLearned`] = currentStat;
+            updates[`progress/${currentUser.uid}/${currentChild.id}/lastActivity`] = Date.now();
+            await update(ref(db), updates);
+        }
+
+        // --- EXISTING LEARNING LOGIC ---
+        function renderHomeCategories() {
             const grid = document.getElementById('category-grid');
             grid.innerHTML = '';
             
-            document.getElementById('greeting-text').textContent = currentLang === 'en' ? 'Welcome back,' : 'Selamat kembali,';
+            document.getElementById('greeting-text').textContent = currentLang === 'en' ? 'Let\'s learn,' : 'Selamat belajar,';
             document.getElementById('title-categories').textContent = currentLang === 'en' ? 'Categories' : 'Kategori';
             
-            appData.categories.forEach(cat => {
-                const title = cat.title[currentLang];
-                const card = document.createElement('div');
-                card.className = `${cat.color} rounded-3xl p-5 flex flex-col items-center justify-center gap-3 bounce-tap cursor-pointer card-shadow`;
-                card.innerHTML = `
-                    <div class="text-5xl">${cat.icon}</div>
-                    <div class="${cat.textColor} font-bold text-lg text-center">${title}</div>
-                `;
-                card.onclick = () => openCategory(cat.id, title);
-                grid.appendChild(card);
-            });
+            if(appData.categories) {
+                appData.categories.forEach(cat => {
+                    const title = cat.title[currentLang];
+                    const card = document.createElement('div');
+                    card.className = `${cat.color} rounded-3xl p-5 flex flex-col items-center justify-center gap-3 bounce-tap cursor-pointer card-shadow`;
+                    card.innerHTML = `
+                        <div class="text-5xl">${cat.icon}</div>
+                        <div class="${cat.textColor} font-bold text-lg text-center">${title}</div>
+                    `;
+                    card.onclick = () => openCategory(cat.id, title);
+                    grid.appendChild(card);
+                });
+            }
             switchView('home');
         }
 
@@ -276,8 +504,7 @@
             activeWordIndex = index;
             updateLearningCard();
             switchView('learning');
-            wordsLearned++;
-            document.getElementById('stat-words').textContent = wordsLearned;
+            updateChildProgress(); // Firebase logic triggered here
             playPronunciation();
         }
 
@@ -285,7 +512,6 @@
             const word = appData.words[activeCategory][activeWordIndex];
             const flashcard = document.getElementById('flashcard');
             
-            // Simple bounce animation on change
             flashcard.classList.remove('scale-100');
             flashcard.classList.add('scale-95');
             setTimeout(() => {
@@ -296,53 +522,67 @@
             }, 150);
         }
 
-        // --- TEXT TO SPEECH (NATIVE PRONUNCIATION) ---
         function playPronunciation() {
             const word = appData.words[activeCategory][activeWordIndex][currentLang];
             const utterance = new SpeechSynthesisUtterance(word);
-            
-            // Set language profile
             utterance.lang = currentLang === 'ms' ? 'ms-MY' : 'en-US';
-            utterance.rate = 0.85; // Slightly slower for babies
-            utterance.pitch = 1.1; // Slightly higher/friendly pitch
-            
-            window.speechSynthesis.cancel(); // Stop any current speech
+            utterance.rate = 0.85; 
+            utterance.pitch = 1.1; 
+            window.speechSynthesis.cancel(); 
             window.speechSynthesis.speak(utterance);
         }
 
         // --- EVENT LISTENERS ---
         function setupEventListeners() {
+            // Navigation Overrides
+            document.getElementById('nav-to-register').onclick = () => switchView('register');
+            document.getElementById('nav-to-login').onclick = () => switchView('login');
+            document.getElementById('btn-nav-add-child').onclick = () => switchView('addChild');
+            document.getElementById('btn-cancel-add').onclick = () => switchView('parentDashboard');
+            document.getElementById('btn-dashboard').onclick = () => switchView('parentDashboard');
+            
             btnBack.onclick = () => {
-                if (currentView === 'learning') openCategory(activeCategory, appData.categories.find(c => c.id === activeCategory).title[currentLang]);
-                else if (currentView === 'category') renderHome();
+                if (currentView === 'addChild') switchView('parentDashboard');
+                else if (currentView === 'learning') openCategory(activeCategory, appData.categories.find(c => c.id === activeCategory).title[currentLang]);
+                else if (currentView === 'category') renderHomeCategories();
             };
 
-            // Language Toggle
+            // Avatar Selection UI
+            document.querySelectorAll('.avatar-opt').forEach(opt => {
+                opt.onclick = (e) => {
+                    document.querySelectorAll('.avatar-opt').forEach(el => {
+                        el.classList.add('opacity-50', 'grayscale');
+                        el.classList.remove('bg-blue-100', 'border-blue-400');
+                    });
+                    const target = e.target;
+                    target.classList.remove('opacity-50', 'grayscale');
+                    target.classList.add('bg-blue-100', 'border-blue-400');
+                    selectedAvatar = target.getAttribute('data-avatar');
+                };
+            });
+
+            // Settings 
             document.getElementById('btn-lang').onclick = (e) => {
                 currentLang = currentLang === 'en' ? 'ms' : 'en';
                 e.target.textContent = currentLang.toUpperCase();
                 
-                // Re-render current view to reflect language change
-                if (currentView === 'home') renderHome();
+                if (currentView === 'home') renderHomeCategories();
                 else if (currentView === 'category') openCategory(activeCategory, appData.categories.find(c => c.id === activeCategory).title[currentLang]);
                 else if (currentView === 'learning') updateLearningCard();
             };
 
-            // Dark Mode Toggle
             document.getElementById('btn-theme').onclick = () => {
                 document.documentElement.classList.toggle('dark');
             };
 
-            // Learning Mode Controls
+            // Audio & Swipe Logic
             document.getElementById('btn-play').onclick = playPronunciation;
-            
             document.getElementById('btn-next').onclick = () => {
                 const totalWords = appData.words[activeCategory].length;
                 activeWordIndex = (activeWordIndex + 1) % totalWords;
                 updateLearningCard();
                 playPronunciation();
             };
-            
             document.getElementById('btn-prev').onclick = () => {
                 const totalWords = appData.words[activeCategory].length;
                 activeWordIndex = (activeWordIndex - 1 + totalWords) % totalWords;
@@ -351,7 +591,6 @@
             };
         }
 
-        // Boot the app
         initApp();
     </script>
 </body>
